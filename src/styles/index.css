@@ -1,0 +1,545 @@
+@import 'tailwindcss';
+
+/*
+ * "Kolme avainta" – design system for Kaavin Pitäjäseura.
+ * The 1840s grain store Eloaitta could only be opened with three keys held by three people.
+ * Palette from the association's own places: punamulta (Eloaitta's red-ochre boards), vaski
+ * (Juutila bronze), kaski (Telkkämäki fire and smoke), linen paper and tar-black ink.
+ * Type: Fraunces (headlines), Hanken Grotesk (text), League Spartan Bold – the typeface of the
+ * association's wordmark – for widely tracked labels.
+ */
+@theme {
+  --color-paper: #f4efe4;
+  --color-paper-2: #ece4d4;
+  --color-paper-3: #e2d7c2;
+  --color-line: #d6c9b1;
+  --color-ink: #1d1915;
+  --color-ink-2: #4b4239;
+  --color-ink-3: #675c50;
+  --color-puna: #8e3324;
+  --color-puna-deep: #6c2418;
+  --color-puna-soft: #b4543f;
+  --color-vaski: #93561f;
+  --color-ruis: #d6ad52;
+  --color-ruis-soft: #ead7a6;
+  --color-terva: #1b1714;
+  --color-terva-2: #2a241f;
+  --color-savu: #a39d92;
+  --color-sammal: #2c3a2f;
+
+  --font-display: 'Fraunces Variable', 'Fraunces FB', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Hanken FB', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'League Spartan', 'Spartan FB', 'Arial Black', sans-serif;
+
+  --ease-door: cubic-bezier(0.7, 0, 0.18, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*
+ * Metric-matched fallback faces (local Georgia / Arial scaled with size-adjust) so text set in the
+ * fallback takes about the same space as the web fonts: lines wrap the same before and after the
+ * swap, which keeps layout shift from the font load minimal.
+ */
+@font-face {
+  font-family: 'Fraunces FB';
+  src: local('Georgia'), local('Georgia Regular');
+  size-adjust: 101%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: 'Hanken FB';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 599;
+  size-adjust: 97%;
+}
+@font-face {
+  font-family: 'Hanken FB';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 900;
+  size-adjust: 94%;
+}
+@font-face {
+  font-family: 'Spartan FB';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 102%;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ruis-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-puna);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-ruis);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.75rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 540;
+    letter-spacing: -0.018em;
+    line-height: 1.02;
+  }
+  .display em {
+    font-style: normal;
+    color: var(--color-puna);
+  }
+  .on-dark .display em {
+    color: var(--color-ruis);
+  }
+
+  /* The wordmark's voice: bold geometric capitals with wide tracking. */
+  .label {
+    font-family: var(--font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-puna);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+  }
+  .on-dark .eyebrow {
+    color: var(--color-ruis);
+  }
+
+  .lead {
+    font-size: clamp(1.08rem, 0.98rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+  .on-dark .lead {
+    color: rgb(244 239 228 / 0.82);
+  }
+
+  .prose-kp p + p {
+    margin-top: 1em;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s var(--ease-out-soft),
+      box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+  }
+  .btn-primary {
+    background: var(--color-puna);
+    color: #fff;
+    box-shadow: 0 10px 24px -14px rgb(108 36 24 / 0.9);
+  }
+  .btn-primary:hover {
+    background: var(--color-puna-deep);
+  }
+  .btn-primary .btn-key {
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .btn-primary:hover .btn-key {
+    transform: rotate(90deg);
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .on-dark .btn-ghost {
+    border-color: rgb(244 239 228 / 0.7);
+    color: var(--color-paper);
+  }
+  .on-dark .btn-ghost:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-ruis {
+    background: var(--color-ruis);
+    color: var(--color-ink);
+  }
+  .btn-ruis:hover {
+    background: #e4bf66;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    color: var(--color-puna);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: rgb(142 51 36 / 0.35);
+    transition: text-decoration-color 0.2s;
+  }
+  .link-arrow:hover {
+    text-decoration-color: currentColor;
+  }
+  .on-dark .link-arrow {
+    color: var(--color-ruis);
+    text-decoration-color: rgb(214 173 82 / 0.4);
+  }
+
+  /* Eloaitta's red board-and-batten wall as a surface. */
+  .planks {
+    background-color: var(--color-puna);
+    background-image:
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0) 0 46px, rgb(0 0 0 / 0.16) 46px 48px, rgb(255 255 255 / 0.05) 48px 49px),
+      linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(0 0 0 / 0.12));
+  }
+  .paper-grain {
+    background-image: radial-gradient(rgb(29 25 21 / 0.045) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+
+  /* Photo-album mount for archive images */
+  .mount {
+    background: #fbf8f1;
+    padding: 0.75rem 0.75rem 0.6rem;
+    box-shadow:
+      0 1px 0 rgb(29 25 21 / 0.06),
+      0 24px 40px -30px rgb(29 25 21 / 0.55);
+  }
+
+  .card-line {
+    border: 1px solid var(--color-line);
+    background: rgb(251 248 241 / 0.7);
+  }
+
+  /* Header + navigation */
+  .site-header {
+    transition:
+      box-shadow 0.25s,
+      background-color 0.25s;
+  }
+  .site-header[data-scrolled='true'] {
+    box-shadow: 0 12px 30px -24px rgb(29 25 21 / 0.5);
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.85rem;
+    font-family: var(--font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: calc(0.85rem + 0.14em);
+    bottom: 0.45rem;
+    height: 2px;
+    background: var(--color-puna);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+  .nav-link.active {
+    color: var(--color-puna);
+  }
+
+  .mobile-menu {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s,
+      transform 0.25s var(--ease-out-soft),
+      visibility 0s 0.25s;
+  }
+  .mobile-menu[data-open='true'] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s,
+      transform 0.25s var(--ease-out-soft);
+  }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .field-label .opt {
+    font-weight: 500;
+    color: var(--color-ink-3);
+  }
+  .input {
+    width: 100%;
+    min-height: 3.1rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-line);
+    background: #fffdf8;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .input:hover {
+    border-color: #b9a98c;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-puna);
+    box-shadow: 0 0 0 3px rgb(142 51 36 / 0.18);
+  }
+  .input[aria-invalid='true'] {
+    border-color: #b3261e;
+  }
+  textarea.input {
+    min-height: 8rem;
+    resize: vertical;
+  }
+  .field-error {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #a1221a;
+  }
+  .check {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-line);
+    background: #fffdf8;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+  .check:has(input:checked) {
+    border-color: var(--color-puna);
+    background: #fbf1ea;
+  }
+  .check input {
+    margin-top: 0.3rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-puna);
+    flex: none;
+  }
+}
+
+/* ---------- Progressive reveal (only when JS is running) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--d, 0s);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Wordmark ---------- */
+.wordmark use {
+  fill: currentColor;
+  transform-box: fill-box;
+}
+
+/* ---------- Keys ---------- */
+.key-turn {
+  transition: transform 0.5s var(--ease-out-soft);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+/* Selected place: the key slides home into its lock. */
+[aria-selected='true'] .key-turn {
+  transform: translateX(9%);
+}
+
+/* ---------- "Kolme avainta" homepage intro ----------
+ * Only with html.intro (fresh homepage load, motion allowed). Without it the door simply isn't
+ * there and the photo is shown – the final state of the animation. Text and CTAs never wait.
+ */
+.door {
+  display: none;
+}
+.intro .door {
+  display: block;
+}
+.intro .door-leaf {
+  animation: door-open 0.9s var(--ease-door) 1.45s both;
+}
+.intro .door-leaf.right {
+  animation-name: door-open-right;
+}
+.intro .door-key {
+  animation: key-in 0.55s var(--ease-out-soft) calc(0.25s + var(--i) * 0.12s) both;
+}
+.intro .door-key-turn {
+  animation: key-turn 0.36s var(--ease-door) calc(0.85s + var(--i) * 0.14s) both;
+}
+.intro .door-hole {
+  animation: hole-glow 0.4s ease-out calc(0.95s + var(--i) * 0.14s) both;
+}
+.intro .door-photo img {
+  animation: photo-settle 1.6s var(--ease-out-soft) 1.4s both;
+}
+.intro .wordmark-intro use {
+  animation: letter-in 0.6s var(--ease-out-soft) calc(0.05s + var(--g) * 0.03s) both;
+}
+@keyframes door-open {
+  to {
+    transform: translateX(calc(-100% - 64px));
+  }
+}
+@keyframes door-open-right {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes key-in {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes key-turn {
+  to {
+    transform: rotate(90deg);
+  }
+}
+@keyframes hole-glow {
+  from {
+    stroke: transparent;
+  }
+  to {
+    stroke: var(--color-ruis);
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .door {
+    display: none !important;
+  }
+}

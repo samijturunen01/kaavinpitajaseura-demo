@@ -1,0 +1,12 @@
+node_modules
+dist
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+shots
+# Openly licensed originals are not redistributed in the repo – fetch with: node scripts/fetch-sources.mjs
+source-assets/photos
