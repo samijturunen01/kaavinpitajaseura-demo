@@ -55,8 +55,10 @@ User authorised the association's logo/branding. All photos are openly licensed 
 
 ## GitHub / deployment
 
-- Repository: https://github.com/samijturunen01/kaavinpitajaseura-demo
-- Pages: https://samijturunen01.github.io/kaavinpitajaseura-demo/ (GitHub Actions workflow `.github/workflows/deploy.yml`: lint, build, tests, deploy)
+- Repository: https://github.com/samijturunen01/kaavinpitajaseura-demo (public; repo-local git identity samijturunen01)
+- Pages: https://samijturunen01.github.io/kaavinpitajaseura-demo/ (Pages source: GitHub Actions; workflow `.github/workflows/deploy.yml` runs lint, build and the full Playwright suite before every deploy)
+- Deployed 30.11.2026; CI suite 77 passed / 3 skipped. **Full suite run against the live site (`LIVE_URL=https://samijturunen01.github.io npx playwright test`): 77 passed / 3 skipped**, incl. axe on every page. Live checks: noindex on every page, canonical + unique titles, robots.txt/sitemap 200, nested direct links 200 (with and without trailing slash), unknown URL → branded 404 with HTTP 404.
+- Actions warns that `actions/*@v4/v5` target the deprecated Node 20 runtime (forced to Node 24, works); bump when newer majors exist.
 
 ## Next recommended action
 
