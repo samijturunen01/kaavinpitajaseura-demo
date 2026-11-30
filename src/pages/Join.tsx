@@ -13,6 +13,28 @@ const steps = [
   { title: 'Olet mukana', text: 'Tervetuloa vaalimaan Eloaittaa, Juutilaa ja Telkkämäen kesää.' },
 ]
 
+/** Who to ask about membership – beside the form on desktop, after it on mobile. */
+function AskBox({ className = '' }: { className?: string }) {
+  return (
+    <div className={`rounded-[20px] border border-line p-6 ${className}`}>
+      <p className="font-bold">Kysyttävää jäsenyydestä?</p>
+      <p className="mt-1 text-ink-2">
+        {site.chair.role} {site.chair.name}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <a href={site.chair.phone.href} className="btn btn-ghost btn-sm" onClick={() => track('phone_click', { location: 'join' })}>
+          <Phone className="size-4" aria-hidden="true" />
+          {site.chair.phone.display}
+        </a>
+        <a href={site.chair.email.href} className="btn btn-ghost btn-sm" onClick={() => track('email_click', { location: 'join' })}>
+          <Mail className="size-4" aria-hidden="true" />
+          Sähköposti
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export function Join() {
   return (
     <>
@@ -39,22 +61,7 @@ export function Join() {
               ))}
             </ol>
 
-            <div className="mt-10 rounded-[20px] border border-line p-6">
-              <p className="font-bold">Kysyttävää jäsenyydestä?</p>
-              <p className="mt-1 text-ink-2">
-                {site.chair.role} {site.chair.name}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a href={site.chair.phone.href} className="btn btn-ghost btn-sm" onClick={() => track('phone_click', { location: 'join' })}>
-                  <Phone className="size-4" aria-hidden="true" />
-                  {site.chair.phone.display}
-                </a>
-                <a href={site.chair.email.href} className="btn btn-ghost btn-sm" onClick={() => track('email_click', { location: 'join' })}>
-                  <Mail className="size-4" aria-hidden="true" />
-                  Sähköposti
-                </a>
-              </div>
-            </div>
+            <AskBox className="mt-10 hidden lg:block" />
             <div className="mt-10 hidden items-center gap-3 text-puna/70 lg:flex" aria-hidden="true">
               <Key kind="vilja" className="w-20" />
               <Key kind="vaski" className="w-20" />
@@ -72,6 +79,7 @@ export function Join() {
                 <JoinForm />
               </div>
             </div>
+            <AskBox className="mt-8 lg:hidden" />
           </div>
         </div>
       </section>
